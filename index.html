@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SortLab — Sorting Visualizer</title><link rel="stylesheet" href="./styles.css"></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">▥</span><div><strong>SortLab</strong><small>Algorithm visualizer</small></div></div><a href="#guide">How it works</a></header>
+<main>
+<section class="intro"><div><h1>See sorting in action.</h1><p>Compare how classic algorithms rearrange the same numbers.</p></div><button class="primary" id="randomize">Randomize array</button></section>
+<section class="controls" aria-label="Sorting controls">
+<label>Algorithm<select id="algorithm"><option value="bubble">Bubble sort</option><option value="selection">Selection sort</option><option value="insertion">Insertion sort</option><option value="merge">Merge sort</option><option value="quick">Quick sort</option></select></label>
+<label>Array size <output id="size-value">24</output><input id="size" type="range" min="8" max="60" step="1" value="24"></label>
+<label>Speed <output id="speed-value">40 ms/step</output><input id="speed" type="range" min="10" max="250" step="10" value="40"></label>
+</section>
+<section class="workspace">
+<div class="chart-panel">
+<div class="chart-heading"><div><h2 id="chart-title">Bubble sort</h2><p id="summary"></p></div><div id="status" class="status" role="status">Ready</div></div>
+<div class="legend"><span><i class="normal"></i> Unchanged</span><span><i class="compared"></i> Compare</span><span><i class="written"></i> Write</span></div>
+<div class="bars" id="bars" role="img" aria-label="Array bar chart"></div>
+<div class="timeline"><label class="sr-only" for="progress">Animation position</label><input id="progress" type="range" min="0" max="100" value="0" step="1"><span id="progress-label">0 / 0</span></div>
+<div class="actions"><button class="primary" id="play">▶ Play</button><button class="secondary" id="step">Next step →</button><button class="secondary" id="reset">Reset</button></div>
+</div>
+<aside class="metrics">
+<article><span>Comparisons</span><strong id="comparisons">0</strong><small>Value comparisons</small></article>
+<article><span>Writes</span><strong id="writes">0</strong><small>Array assignments</small></article>
+<article><span>Time complexity</span><strong id="complexity">O(n²)</strong><small id="best-case"></small></article>
+</aside></section>
+<section id="guide" class="guide"><h2>Understand the algorithm</h2><div class="explanation"><p id="description"></p><pre id="pseudocode"></pre></div></section>
+</main><footer>SortLab · Interactive DSA learning project</footer>
+<script type="module" src="./app.mjs"></script></body></html>
